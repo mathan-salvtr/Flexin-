@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vampire Diaries | Character Hub</title>
+
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #0f172a;
+      --accent: #ef4444;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827, #020617);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1000px;
+      padding: 40px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 22px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      animation: enter 1s ease;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      color: var(--accent);
+      font-size: 2.4rem;
+    }
+
+    header span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .intro {
+      max-width: 700px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 25px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(239,68,68,0.15), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 50px rgba(239, 68, 68, 0.25);
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      border-radius: 30px;
+      border: none;
+      background: var(--accent);
+      color: #020617;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      opacity: 0.9;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>The Vampire Diaries</h1>
+        <span>Character Showcase • Built by Mathan</span>
+      </div>
+      <span id="clock"></span>
+    </header>
+
+    <p class="intro">
+      A minimal character hub inspired by <b>The Vampire Diaries</b>.
+      Built using pure HTML, CSS, and JavaScript to demonstrate UI design,
+      animations, and clean structure.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🩸 Damon Salvatore</h3>
+        <p>Charming, sarcastic, unpredictable. Lives by instinct
+           and emotion, yet deeply loyal to those he loves.</p>
+      </div>
+
+      <div class="card">
+        <h3>🧛 Stefan Salvatore</h3>
+        <p>Controlled, moral, and selfless. Struggles with his dark side
+           while constantly seeking redemption.</p>
+      </div>
+
+      <div class="card">
+        <h3>🐺 Klaus Mikaelson</h3>
+        <p>The Original Hybrid. Ruthless, strategic, and emotional —
+           power mixed with deep abandonment issues.</p>
+      </div>
+
+      <div class="card">
+        <h3>🌟 Caroline Forbes</h3>
+        <p>Strong, confident, and growth-driven. One of the most
+           evolved characters in the series.</p>
+      </div>
+    </div>
+
+    <button onclick="fanMessage()">Activate Mystic Falls</button>
+
+    <footer>
+      © 2026 • Fan-made project • No frameworks used
+    </footer>
+  </div>
+
+  <script>
+    function fanMessage() {
+      alert("🩸 Welcome to Mystic Falls!\nThis project is running perfectly 😎");
+    }
+
+    function updateClock() {
+      document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString();
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
